@@ -42,7 +42,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     if ((count ?? 0) >= MAX_IMAGES_PER_WORK) {
       return NextResponse.json(
-        { error: `A work can have at most ${MAX_IMAGES_PER_WORK} images` },
+        { error: `Satu karya paling banyak ${MAX_IMAGES_PER_WORK} gambar.` },
         { status: 400 }
       );
     }

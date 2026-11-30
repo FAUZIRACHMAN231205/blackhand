@@ -49,7 +49,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       return NextResponse.json({ error: 'Pesanan gagal dibatalkan.' }, { status: 500 });
     }
     if (!cancelled) {
-      return NextResponse.json({ error: 'This order can no longer be cancelled.' }, { status: 409 });
+      return NextResponse.json({ error: 'Pesanan ini sudah tidak bisa dibatalkan.' }, { status: 409 });
     }
     return NextResponse.json({ success: true, fulfillment_status: 'cancelled' });
   }

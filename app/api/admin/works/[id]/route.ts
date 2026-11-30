@@ -82,7 +82,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         (is_for_sale !== undefined && Boolean(is_for_sale) !== Boolean(current?.is_for_sale));
       if (current?.sold_at && changesSale) {
         return NextResponse.json(
-          { error: 'This work has been sold; its price and availability can no longer change.' },
+          { error: 'Karya ini sudah terjual; harga dan status jualnya tidak bisa diubah lagi.' },
           { status: 409 }
         );
       }
