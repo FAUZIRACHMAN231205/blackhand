@@ -51,7 +51,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     .eq('product_id', id);
   if ((count ?? 0) >= MAX_IMAGES_PER_PRODUCT) {
     return NextResponse.json(
-      { error: `A product can have at most ${MAX_IMAGES_PER_PRODUCT} photos` },
+      { error: `Satu produk paling banyak ${MAX_IMAGES_PER_PRODUCT} foto.` },
       { status: 400 }
     );
   }

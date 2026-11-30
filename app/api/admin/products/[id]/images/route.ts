@@ -54,7 +54,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if ((existing?.length ?? 0) >= MAX_IMAGES_PER_PRODUCT) {
     await removeProductImages([rawPath]);
     return NextResponse.json(
-      { error: `A product can have at most ${MAX_IMAGES_PER_PRODUCT} photos` },
+      { error: `Satu produk paling banyak ${MAX_IMAGES_PER_PRODUCT} foto.` },
       { status: 400 }
     );
   }

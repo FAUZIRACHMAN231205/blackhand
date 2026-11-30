@@ -101,7 +101,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
   if ((pending ?? 0) + (open ?? 0) > 0) {
     return NextResponse.json(
-      { error: 'This product has orders in progress. Finish them first, or unpublish it instead.' },
+      { error: 'Produk ini masih punya pesanan yang berjalan. Selesaikan dulu, atau sembunyikan produknya.' },
       { status: 409 }
     );
   }

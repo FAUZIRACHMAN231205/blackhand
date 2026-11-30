@@ -113,6 +113,7 @@ In the **Supabase → SQL Editor**, run the migrations in `docs/` **in this orde
 5. `docs/DATABASE_MIGRATION_PAYMENTS.sql` — album pricing, the `orders` table, and the private `work-originals` bucket
 6. `docs/DATABASE_MIGRATION_OTP_IP_LIMIT.sql` — per-network limit on sign-in code requests
 7. `docs/DATABASE_MIGRATION_EXCLUSIVE_SALES_AND_SHOP.sql` — one buyer per work (`sold_at`, reservations, `needs_refund`), the merchandise tables (`products`, `product_images`, `product_orders`, `shop_settings`), the public `product-images` bucket, and the database functions that make every sale and stock change atomic
+8. `docs/DATABASE_MIGRATION_PRODUCT_SALE_PRICE.sql` — the optional `compare_at_price_idr` on products, for the struck-through original price and the discount tag
 
 Then create a **public Storage bucket** named `work-images`. It only ever holds
 downscaled, clean previews (1200px). Full-resolution files live in the **private**
@@ -258,4 +259,3 @@ Component and hook tests live in `__tests__/` (Jest + React Testing Library, jsd
 ## Notes
 
 - Route protection uses **`proxy.ts`** rather than `middleware.ts` — it is an optimistic UX guard only; the security boundary is the per-route `requireUser` / `requireAdmin` checks.
-- `docs/DATABASE_SETUP.md` describes an **older, superseded** schema (Supabase-Auth based) and does not reflect the current custom-auth model — follow the migration order above instead.
